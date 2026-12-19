@@ -30,18 +30,13 @@ the video never leaves your machine.
 - **Export to MP4, WebM, or GIF** at 720p, 1080p, or a custom size, with optional
   audio passthrough and live progress with ETA.
 
-## Quick start
+## What it does
 
-Requires Node.js 20+.
-
-```bash
-git clone https://github.com/saeedjamalhussains/asciimotion.git
-cd asciimotion
-npm install
-npm run dev
-```
-
-Open http://localhost:5173, drop in a video, and start tuning.
+ASCII Motion transforms a video clip into animated ASCII art. Load a video,
+preview and trim it on the timeline, then customize its character ramp, tone,
+colors, and visual effects. Export the finished animation as an MP4, WebM, or
+GIF, with optional audio passthrough. Processing and encoding happen in your
+browser, so your video stays on your device.
 
 ## How it works
 

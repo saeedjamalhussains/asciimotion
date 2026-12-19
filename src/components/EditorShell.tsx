@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Film, X } from 'lucide-react';
 import { useExport } from '../hooks/useExport';
 import { useFilePicker } from '../hooks/useFilePicker';
 import type { LoadFailure } from '../hooks/useLocalFile';
@@ -19,7 +18,16 @@ import { PreviewStage, toggleFullscreen } from './PreviewStage';
 import { Timeline } from './Timeline';
 import { countActiveEffects, ToolPanel, type ToolPanelProps } from './ToolPanel';
 import { DESKTOP_TOOLS, MOBILE_TOOLS, TOOL_META, type ToolId } from './tools';
-import { AlertIcon, DownloadIcon, ExpandIcon, RestoreIcon, UploadIcon } from './ui/Icons';
+import {
+  AlertIcon,
+  CheckIcon,
+  CloseIcon,
+  DownloadIcon,
+  ExpandIcon,
+  FilmIcon,
+  RestoreIcon,
+  UploadIcon,
+} from './ui/Icons';
 import { LogoMark } from './ui/Logo';
 
 interface EditorShellProps {
@@ -382,7 +390,7 @@ export function EditorShell({
             {...panelProps}
             actions={
               <Button variant="secondary" size="sm" onClick={() => setDrawer(null)}>
-                <Check />
+                <CheckIcon />
                 Done
               </Button>
             }
@@ -496,7 +504,7 @@ function MediaBar({
       {picker.input}
       {source ? (
         <>
-          <Film aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" strokeWidth={1.75} />
+          <FilmIcon className="size-4 shrink-0 text-muted-foreground" />
           <span className="max-w-56 truncate" title={source.info.name}>
             {source.info.name}
           </span>
@@ -517,7 +525,7 @@ function MediaBar({
       )}
       {source && (
         <IconButton label="Remove clip" onClick={onRemove}>
-          <X />
+          <CloseIcon />
         </IconButton>
       )}
     </div>

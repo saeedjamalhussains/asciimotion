@@ -1,15 +1,15 @@
+import type { ComponentType, SVGProps } from 'react';
 import {
-  CaseSensitive,
-  Crop,
-  Download,
-  Film,
-  Palette,
-  Scissors,
-  Sparkles,
-  SunMedium,
-  Type,
-  type LucideIcon,
-} from 'lucide-react';
+  CaseSensitiveIcon,
+  CropIcon,
+  DownloadIcon,
+  FilmIcon,
+  PaletteIcon,
+  ScissorsIcon,
+  SparklesIcon,
+  SunIcon,
+  TypeIcon,
+} from './ui/Icons';
 
 /**
  * The editor's tools. Both layouts show the same tools: the desktop as a
@@ -30,19 +30,19 @@ export type ToolId =
 export interface ToolMeta {
   id: ToolId;
   label: string;
-  icon: LucideIcon;
+  icon: ComponentType<SVGProps<SVGSVGElement>>;
 }
 
 export const TOOL_META: Record<ToolId, ToolMeta> = {
-  media: { id: 'media', label: 'Media', icon: Film },
-  trim: { id: 'trim', label: 'Trim', icon: Scissors },
-  characters: { id: 'characters', label: 'Chars', icon: CaseSensitive },
-  type: { id: 'type', label: 'Type', icon: Type },
-  tone: { id: 'tone', label: 'Tone', icon: SunMedium },
-  colour: { id: 'colour', label: 'Colour', icon: Palette },
-  frame: { id: 'frame', label: 'Frame', icon: Crop },
-  effects: { id: 'effects', label: 'Effects', icon: Sparkles },
-  export: { id: 'export', label: 'Export', icon: Download },
+  media: { id: 'media', label: 'Media', icon: FilmIcon },
+  trim: { id: 'trim', label: 'Trim', icon: ScissorsIcon },
+  characters: { id: 'characters', label: 'Chars', icon: CaseSensitiveIcon },
+  type: { id: 'type', label: 'Type', icon: TypeIcon },
+  tone: { id: 'tone', label: 'Tone', icon: SunIcon },
+  colour: { id: 'colour', label: 'Colour', icon: PaletteIcon },
+  frame: { id: 'frame', label: 'Frame', icon: CropIcon },
+  effects: { id: 'effects', label: 'Effects', icon: SparklesIcon },
+  export: { id: 'export', label: 'Export', icon: DownloadIcon },
 };
 
 /** Full names for panel headings, where there is room. */
