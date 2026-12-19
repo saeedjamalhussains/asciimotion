@@ -79,7 +79,7 @@ jobs:
         # deleted, and one failed delete should not fail a good deploy.
         run: |
           gh api --paginate "repos/$GH_REPO/actions/runs?per_page=100" \
-            --jq ".workflow_runs[] | select(.id != $CURRENT_RUN) | .id" |
+            --jq ".workflow_runs[] | select(.id != ($CURRENT_RUN | tonumber)) | .id" |
             while read -r id; do
               gh api -X DELETE "repos/$GH_REPO/actions/runs/$id" ||
                 echo "::warning::Could not delete run $id"
@@ -88,7 +88,7 @@ jobs:
       - name: Delete remaining artifacts
         run: |
           gh api --paginate "repos/$GH_REPO/actions/artifacts?per_page=100" \
-            --jq ".artifacts[] | select(.workflow_run.id != $CURRENT_RUN) | .id" |
+            --jq ".artifacts[] | select(.workflow_run.id != ($CURRENT_RUN | tonumber)) | .id" |
             while read -r id; do
               gh api -X DELETE "repos/$GH_REPO/actions/artifacts/$id" ||
                 echo "::warning::Could not delete artifact $id"
